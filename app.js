@@ -15,7 +15,7 @@ const CURRENCIES = [
 
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const API_URL = 'https://open.er-api.com/v6/latest/';
-const INSIGHTS_API_URL = 'http://localhost:3000/api/insights';
+const INSIGHTS_API_URL = '/api/insights';
 
 const state = {
     amount: 1,
@@ -224,8 +224,8 @@ async function generateInsightsDemo() {
         console.error('erro de insights:', error);
         els.insightsList.innerHTML = [
             'Falha ao gerar insights de IA.',
-            'Verifique se o proxy está rodando em http://localhost:3000.',
-            'Veja se OPENAI_API_KEY está configurada corretamente.'
+            'Verifique se o deploy está usando /api/insights.',
+            'Veja se OPENAI_API_KEY está configurada corretamente no Vercel.'
         ].map(i => `<li>${i}</li>`).join('');
     }
 }
