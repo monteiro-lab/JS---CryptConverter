@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptConverter v1.0</title>
+    <link rel="icon" href="./assets/ethereum.png" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <canvas id="network-canvas"></canvas>
+    <main class="container">
+        <div class="card">
+            <header>
+                <h1>CryptConverter</h1>
+                <p class="subtitle">Converta valores em tempo real</p>
+            </header>
+
+            <form id="converter-form" aria-live="polite">
+                <div class="input-group">
+                    <label for="amount">Valor</label>
+                    <input type="number" id="amount" value="1.00" min="0" step="any" required>
+                </div>
+
+                <div class="exchange-controls">
+                    <div class="input-group">
+                        <label>De</label>
+                        <div class="custom-select" id="select-from">
+                            <div class="select-selected" id="selected-from"></div>
+                            <div class="select-items hidden" id="options-from"></div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="swap-btn" class="btn-icon" aria-label="Inverter moedas"
+                        title="Inverter moedas">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="14" x2="21" y2="3"></line>
+                            <polyline points="8 21 3 21 3 16"></polyline>
+                            <line x1="20" y1="10" x2="3" y2="21"></line>
+                        </svg>
+                    </button>
+
+                    <div class="input-group">
+                        <label>Para</label>
+                        <div class="custom-select" id="select-to">
+                            <div class="select-selected" id="selected-to"></div>
+                            <div class="select-items hidden" id="options-to"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="result-section">
+                    <p id="loading-indicator" class="hidden">Analisando blockchain / rede...</p>
+                    <div id="result-display" class="result-display">
+                        <h2 id="converted-amount">--</h2>
+                        <p id="exchange-rate-info" class="rate-info">--</p>
+                    </div>
+                    <p id="error-message" class="error-msg hidden"></p>
+                </div>
+
+                <div class="divider"></div>
+            </form>
+
+            <section class="insights-section">
+                <h3>AI Metrics: <span class="badge">demo</span></h3>
+                <ul id="ai-insights-list" class="insights-list">
+                    <li>Carregando contexto do mercado...</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    <script src="./app.js" defer></script>
+</body>
+
+</html>
